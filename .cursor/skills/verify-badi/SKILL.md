@@ -94,7 +94,7 @@ Further headless harnesses already in the repo, each with its own process and fi
 | `python3 adapters/shell/build-preview.py` then `python3 adapters/shell/test.py`, with this run's environment exported | Bash in a PTY: grey ANSI preview, accept into the Readline buffer, undo, no command submitted | A Hyprland window |
 | `cargo build -p badi-broker --bins --locked` and the Fcitx test client, then `python3 adapters/fcitx5/tests/broker-smoke.py` | C++ client and the real broker agree on two native identities | A display or a loaded Fcitx module |
 | `PYTHONDONTWRITEBYTECODE=1 python3 adapters/fcitx5/tests/observed-desktop.py` | Private D-Bus, synthetic fields, dispatch of CommitString | An applied edit, AT-SPI of a real app, or Hyprland |
-| `npm run editors:integration` | Obsidian, Neovim and Bash clients against a phrase broker the test starts | Those editors on screen |
+| `npm run editors:integration` | Obsidian, Neovim and Bash clients against a phrase broker the test starts. The Neovim test runs when `nvim` 0.10 or newer is on `PATH`; otherwise it skips (`Neovim is not installed` or `Neovim 0.10 or newer is required`) and the command can still exit 0 | Those editors on screen |
 | `cargo build --release --locked -p badi-writing-lab` then `target/release/badi-writing-lab --inspect-device` | A content-free device description | A writing comparison; the worker errors when model files are missing |
 | `npm run check` and the table in [AGENTS.md](../../../AGENTS.md#verification) | Source and unit contracts | A user flow |
 
