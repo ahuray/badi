@@ -22,7 +22,7 @@ Preconditions:
 
 - Headless: doctor has exited 0, and `drive word-suggestion` has already applied one Bash acceptance in this same run. The stats drive does not accept a suggestion itself.
 - Counts are content-free. A proof must not expect the words `thank you` in the stats document.
-- The panel's bars need Omarchy. `badi stats` on the user service is the desktop command; this drive uses `badictl stats` on the isolated broker.
+- The panel's bars need Omarchy. `badi stats` on the user service is the desktop command; this drive uses `badictl stats status` and `badictl stats forget` on the isolated broker. A bare `badictl stats` is rejected.
 
 - **Read, then forget.** Run `.cursor/skills/verify-badi/verify-badi.sh drive stats`. `badictl stats status` has `available` true, and today's `shown` and `accepted` are at least 1. A subject is Bash. `badictl stats forget` then leaves today's `shown`, `accepted`, and `words` at 0. Helper exit code is 0.
 - **Paused.** Pause, ask the bridge for a suggestion, and read stats again. The counts stay where they were. Resume afterwards. The headless `drive pause` already checks that a paused suggest does not update `context_updates`; it does not by itself assert the stats file.

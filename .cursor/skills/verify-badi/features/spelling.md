@@ -1,6 +1,6 @@
 # Spelling
 
-Spelling offers one correction for a finished word. You accept it explicitly. Bash, Obsidian, and native exact fields replace the word. In append-only apps, Tab deletes exactly the typed typo, commits the fix and reads the field back ([ADR 0011](../../../../docs/decisions/0011-checked-corrections-in-append-only-apps.md)). Writer replaces through its own extension and undo.
+Spelling offers one correction for a finished word. You accept it explicitly. Bash, Obsidian, and native exact fields replace the word. Omawrite and Telegram with fcitx5-qt 5.1.16 do not get that replacement. In append-only apps, Tab deletes exactly the typed typo, commits the fix and reads the field back ([ADR 0011](../../../../docs/decisions/0011-checked-corrections-in-append-only-apps.md)). Writer replaces through its own extension and undo.
 
 ## Sub-features
 
@@ -32,6 +32,6 @@ Preconditions:
 ## Gotchas
 
 - In append-only apps (Chromium-based apps, Zen, VS Code, Cursor) a correction is two edits, a delete and a commit. Only the read-back proves it: `correction_unconfirmed` and its notice mean the field did not end as expected. In Chromium one Ctrl+Z undoes both; other apps may differ.
-- Omawrite with fcitx5-qt 5.1.16 does not get a spelling replacement. Do not claim one from a general Fcitx pass.
+- Omawrite and Telegram with fcitx5-qt 5.1.16 do not get a spelling replacement. Do not claim one from a general Fcitx pass.
 - The phrase path proves the replacement payload. It does not prove the grey `original → corrected` label or a native undo stack.
 - Writer's grey continuations stay append-only. Only the extension replaces text.
